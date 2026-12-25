@@ -5,6 +5,7 @@ services:
     name: lh-management
     runtime: node
     plan: free
+    region: singapore
     # VITE_BACKEND_URL is empty, so the frontend calls the API on its own address.
     buildCommand: >-
       cd frontend && npm ci --include=dev && VITE_BACKEND_URL= npm run build &&
@@ -19,4 +20,14 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: DATABASE_URL
-        sync: false # entered by hand in Render, never saved in the repo
+        fromDatabase:
+          name: lh-management-db
+          property: connectionString
+      - key: DEMO_PASSWORD # password of the demo users, see it in Render
+        generateValue: true
+
+databases:
+  - name: lh-management-db
+    plan: free
+    region: singapore
+    ipAllowList: [] # only our own service can connect

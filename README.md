@@ -54,7 +54,9 @@ npm run dev
 Open http://localhost:3000.
 
 Signup (`POST /auth/signup`) creates only `gsec` users. Add users with other
-roles directly in the `users` table, with a bcrypt-hashed password.
+roles directly in the `users` table, with a bcrypt-hashed password. Or set
+`DEMO_PASSWORD` in `.env` to create one demo user per role on startup (the
+emails are in `backend/src/users/demo-users.service.ts`).
 
 The API routes are listed in the [backend README](backend/README.md).
 
