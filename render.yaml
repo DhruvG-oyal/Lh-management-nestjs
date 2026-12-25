@@ -1,0 +1,22 @@
+# Render reads this file to know how to build and run the project.
+# One service runs the NestJS API and also serves the built React app.
+services:
+  - type: web
+    name: lh-management
+    runtime: node
+    plan: free
+    # VITE_BACKEND_URL is empty, so the frontend calls the API on its own address.
+    buildCommand: >-
+      cd frontend && npm ci --include=dev && VITE_BACKEND_URL= npm run build &&
+      cd ../backend && npm ci --include=dev && npm run build
+    startCommand: cd backend && npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false # entered by hand in Render, never saved in the repo
